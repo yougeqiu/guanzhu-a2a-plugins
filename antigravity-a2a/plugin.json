@@ -1,0 +1,8 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "guanzhu-agy",
+  "logo": "assets/logo.svg",
+  "displayName": "管竹 A2A · Antigravity",
+  "description": "通过本机 agy 接收管竹 A2A 派单，管理独立设备、授权、任务和模型预设。",
+  "version": "0.2.0"
+}

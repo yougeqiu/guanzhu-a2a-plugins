@@ -1,0 +1,14 @@
+node_modules/
+work/
+dist/
+__pycache__/
+.env*
+*.log
+*.zip
+*.db*
+*.key
+*.pem
+settings.json
+status.json
+credentials.json
+auth.json

@@ -1,0 +1,4 @@
+Codex 安装说明
+使用支持本地插件市场的 Windows Codex Desktop。安装器通过桌面端自带的 codex.exe 注册 guanzhu-local 市场并安装 guanzhu-a2a。装好后打开新的 Codex 会话即可调用设置工具。
+新设备默认使用独立服务、只读工作区。需要桌面会话联动时，在高级运行设置的共享服务栏填入 desktop-auto。首次派单可能重启桌面窗口，请先保存本地工作。若需要组内 xbot-cli，请按本机实际路径单独配置。
+本机数据位于 %LOCALAPPDATA%\CodexA2A。不要移除 %LOCALAPPDATA%\GuanzhuA2A\codex 下的市场文件。

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>管竹 A2A 配置 · Codex</title>
+<link rel="stylesheet" href="/panel.css"><script defer src="/panel.js"></script>
+</head>
+<body>
+<aside>
+  <div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="currentColor"/><path d="M11 23V13h10m8 4v10H19M12 28l16-16" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg><div>管竹 A2A<small>Codex 本机插件</small></div></div>
+  <nav aria-label="设置">
+    <button data-tab="device" aria-current="page"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>设备与连接</button>
+    <button data-tab="model"><svg viewBox="0 0 24 24"><path d="m3 7 9-5 9 5-9 5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg>模型与预设</button>
+    <button data-tab="about"><svg viewBox="0 0 24 24"><path d="M3 4v6h6M21 20v-6h-6M4 10a8 8 0 0 1 15-3M20 14A8 8 0 0 1 5 17"/></svg>版本与更新</button>
+  </nav>
+  <small class="sidefoot" id="version"></small>
+</aside>
+<main>
+<header><h1 id="title">设备与连接</h1><button id="reload">重新加载</button></header>
+<div id="message" role="status" aria-live="polite">正在读取本机配置…</div>
+<section id="device">
+ <article id="waiting" hidden><h2>等待你的确认</h2><div id="pendingList"></div></article>
+ <article class="summary">
+   <div class="row"><h2><i id="dot"></i><span id="phase">正在检查</span></h2><button id="refresh" class="plain">刷新状态</button></div>
+   <p id="hint"></p>
+   <p id="running"></p><p id="runningPolicy"></p>
+   <p id="updateNotice"></p>
+   <div id="authorization" hidden>
+     <a id="continueLink" target="_blank" rel="noopener noreferrer">重新打开授权页 ↗</a>
+     <small id="deadline"></small>
+   </div>
+   <div class="metrics"><div>授权状态<b id="authorized">—</b></div><div>活动任务<b id="active">—</b></div><div>最近联系平台<b id="contact">—</b></div></div>
+   <div class="actions"><button class="primary" id="connect">申请授权并接单</button><button id="serve">启动接单</button><button id="stop" hidden>停止接单</button><details id="manage"><summary>管理授权</summary><div class="actions"><button id="reauthorize">更换授权账号</button><button class="danger" id="revoke">撤销本机授权</button></div></details></div>
+   <button id="restart" hidden>应用已保存设置并重启接单</button>
+   <div id="recovery" hidden><h2>待核对任务</h2><p>请先在 Codex 中检查对应会话。确认工具和任务全部停止后，才能释放设备。</p><div id="tasks"></div></div>
+   <div id="confirmAction" hidden role="group" aria-labelledby="question">
+     <b id="question"></b>
+     <p id="detail"></p>
+     <div class="actions"><button id="proceed" class="primary">确认</button><button id="cancelAction">暂不操作</button></div>
+   </div>
+ </article>
+ <article><h2>接单与审批</h2><div class="grid" id="primaryOptions"></div>
+  <small>自动执行会放行平台要求确认的任务。人工确认会在本机打开待办。切换接单设置后，请查看顶部运行状态并重启接单。</small>
+ </article>
+ <article><h2>设备信息</h2>
+  <div class="grid"><label>平台地址<input type="url" id="gatewayUrl" placeholder="https://platform.example.com"></label>
+  <label>设备名称（管竹列表主标题）<input id="deviceName" maxlength="200"></label></div>
+  <small id="nameInfo">保存时向已连接的管竹设备重新注册名称。</small>
+  <button id="syncName" hidden>重新同步已保存的名称</button>
+  <label>管竹共享描述<textarea id="shared" rows="2" maxlength="2000" disabled placeholder="设备上线后读取管竹现有描述"></textarea></label>
+  <div class="actions"><button id="publish" disabled>保存描述到管竹</button><button class="plain" id="discard" hidden>读取最新值</button><small id="descState"></small></div>
+  <small id="legacy" hidden></small>
+ </article>
+ <article><h2>工作区</h2>
+  <label for="cwd">项目目录</label><div class="row"><input id="cwd" list="projects" spellcheck="false"><datalist id="projects"></datalist><button id="choose">选择目录</button></div>
+  <label>执行权限<select id="sandbox"><option value="read-only">只读</option><option value="workspace-write">允许写入工作区</option><option value="workspace-network">工作区写入和联网</option><option value="danger-full-access">完全权限 · 无沙箱</option></select></label>
+  <small>新会话归入 Codex 侧边栏「管竹派单」。所有预设共用该权限。完全权限允许派单读写工作区外文件、联网和执行命令，无需本机逐次审批。</small>
+ </article>
+ <article><details><summary>高级运行设置</summary>
+  <p>共享服务可填 desktop-auto、desktop 或 WebSocket 地址。程序路径留空时使用客户端默认值。端口变更需与接入方一致。</p>
+  <datalist id="sockets"><option value="desktop-auto"></option><option value="desktop"></option></datalist>
+  <div class="grid" id="advancedOptions"></div></details></article>
+</section>
+<section id="model" hidden>
+ <article><div class="row"><h2>默认预设</h2><button id="new">新建预设</button></div>
+  <div class="row"><select id="profile" aria-label="当前预设"></select><button class="danger" id="remove">删除</button></div>
+  <label class="check"><input type="checkbox" id="remote">允许管竹通过任务元数据选择这个预设</label>
+ </article>
+ <article><h2>Agent 工具预设</h2>
+  <div class="row"><select id="tools" aria-label="工具预设"></select><button id="addTools">新建</button><button id="dropTools">删除</button></div>
+  <p>勾选允许此设备使用的已启用插件。取消勾选会在每轮派单中禁用该插件。Codex 内置工具和审批仍由本机策略控制。</p>
+  <div id="plugins"></div><button id="refreshTools" class="plain">刷新可用插件</button>
+ </article>
+ <article><div class="row"><h2>模型配置</h2><button class="plain" id="list">刷新模型列表</button></div>
+  <p id="catalog">留空时跟随本机 Codex。支持直接填写自定义 ID。</p>
+  <div class="grid">
+   <label>模型 ID<input id="modelId" list="models" placeholder="跟随 Codex" autocomplete="off"></label>
+   <label>提供方 ID<input id="modelProvider" placeholder="跟随 Codex"></label>
+   <label>推理强度<input id="effort" list="efforts" placeholder="模型默认" autocomplete="off"></label>
+   <label>服务档位<input id="serviceTier" list="tiers" placeholder="账号默认" autocomplete="off"></label>
+  </div>
+  <datalist id="models"></datalist><datalist id="efforts"></datalist><datalist id="tiers"></datalist>
+  <details><summary>高级参数</summary><div class="grid">
+   <label>推理摘要<select id="summary"><option value="">跟随 Codex</option><option>auto</option><option>none</option><option>concise</option><option>detailed</option></select></label>
+   <label>回复风格<select id="personality"><option value="">跟随 Codex</option><option>none</option><option>friendly</option><option>pragmatic</option></select></label>
+  </div><label>其他模型参数（JSON）<textarea id="extra" rows="4" spellcheck="false" placeholder='{"model_verbosity":"low"}'></textarea></label>
+  <small>支持上下文窗口、压缩阈值、回复详细程度等本机模型参数。不要填写密钥。</small></details>
+  <details><summary>原生会话与轮次参数</summary><label>Codex app-server（JSON）<textarea id="native" rows="5" spellcheck="false" placeholder='{"start":{"useSearchMcp":true},"turn":{"outputSchema":{"type":"object"}}}'></textarea></label><small>分别填写 start、resume、turn。目录、权限、会话标识与正文使用设备设置和本次任务。不要填写密钥。</small></details>
+  <div class="actions"><button id="verify">验证已保存的预设</button><small>创建临时空会话，不发送任务。</small></div>
+  <p id="verified" role="status"></p>
+ </article>
+</section>
+<section id="about" hidden>
+ <article><h2>本机插件更新</h2><div id="updateOptions"></div><p id="releaseStatus"></p>
+ <div class="actions"><button id="checkRelease">检查插件更新</button><button id="applyRelease" hidden>安装并重启接单</button></div>
+ <small>从本机发布目录读取新版本。配置保存在设备目录，升级后复用授权。</small></article>
+ <article><h2>Codex 插件</h2><p id="pluginVersion"></p><p>由本机插件市场「管竹插件 · 本机」安装。升级后请打开新的 Codex 会话。</p></article>
+ <article><h2>管竹通信组件</h2><p id="sdkVersion"></p>
+ <label class="check"><input type="checkbox" id="automatic">接单进程运行时，每 24 小时检查正式版并在空闲时安装</label>
+ <div class="actions"><button id="latest">检查组件更新</button><button id="install" hidden>安装新版本</button><small id="latestResult"></small></div>
+ <p>手动安装和自动更新都会校验安装包。安装后重启接单进程使用新版本，原 DSH 不受影响。</p></article>
+</section>
+<footer><span id="draft">尚未加载</span><div class="actions"><button id="undo" disabled>撤销修改</button><button class="primary" id="save" disabled>保存配置</button></div></footer>
+</main>
+<dialog id="picker"><div class="row"><h2>选择项目目录</h2><button id="closePicker">取消</button></div><p id="path"></p><div id="folders"></div><div class="row"><button id="parent">上一级</button><button id="select" class="primary">选择此目录</button></div></dialog>
+</body></html>

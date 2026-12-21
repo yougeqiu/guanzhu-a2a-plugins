@@ -1,0 +1,20 @@
+{
+  "name": "guanzhu-local",
+  "interface": {
+    "displayName": "管竹插件 · 本机"
+  },
+  "plugins": [
+    {
+      "name": "guanzhu-a2a",
+      "source": {
+        "source": "local",
+        "path": "./codex-a2a"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

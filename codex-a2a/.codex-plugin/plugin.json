@@ -1,0 +1,16 @@
+{
+  "name": "guanzhu-a2a",
+  "version": "0.4.0",
+  "description": "将本机 Codex 作为管竹 A2A 独立设备，检查模型预设、连接和任务状态。",
+  "requires_local_executor": true,
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "管竹 A2A",
+    "shortDescription": "管竹派单到本机 Codex",
+    "longDescription": "管理独立的管竹设备，按本机预设选择模型、提供方、推理强度和服务档位。首次连接需在浏览器授权。",
+    "category": "Developer Tools",
+    "brandColor": "#16786A",
+    "defaultPrompt": ["打开管竹 A2A 设置页", "检查管竹 A2A 设备是否在线", "列出本机 Codex 可选模型与推理档位"]
+  }
+}

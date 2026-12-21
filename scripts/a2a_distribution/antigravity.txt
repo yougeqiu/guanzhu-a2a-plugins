@@ -1,0 +1,4 @@
+Antigravity 安装说明
+请打开标准 Windows 用户安装版的 Antigravity 桌面程序，另装支持 plugin 子命令的 agy.exe，并将其加入 PATH。本次打包使用 agy 1.6.1 验证。安装器会安装 guanzhu-agy，刷新桌面 MCP 并核对 6 个管理工具。刷新会影响其他 MCP 调用，请在空闲时升级。
+新设备默认使用计划模式。任务完成后的桌面同步为单向快照，遇到独立修改会保留桌面副本。若桌面校验失败，确认客户端已打开，再从解压目录运行 node scripts/install_antigravity_a2a.mjs --refresh。
+本机数据位于 %LOCALAPPDATA%\AntigravityA2A。请保留 %LOCALAPPDATA%\GuanzhuA2A\antigravity 下的本机发布文件。

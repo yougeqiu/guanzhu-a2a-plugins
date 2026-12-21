@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "gz_agy": {
+      "command": "node",
+      "args": ["${PLUGIN_ROOT}/mcp.mjs"],
+      "cwd": "${PLUGIN_ROOT}"
+    }
+  }
+}

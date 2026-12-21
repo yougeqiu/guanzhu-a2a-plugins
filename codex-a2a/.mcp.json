@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "guanzhu_a2a": {
+      "command": "node",
+      "args": ["./mcp.mjs"],
+      "cwd": "."
+    }
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "name": "guanzhu-a2a-plugins",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node scripts/check_a2a_delivery.mjs",
+    "build": "python scripts/build_a2a_distribution.py"
+  },
+  "devDependencies": {
+    "@guanzhu.me/dsh-a2a": "0.3.4",
+    "playwright-core": "1.56.1"
+  }
+}
